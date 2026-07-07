@@ -1,0 +1,13 @@
+{
+  "name": "band-merchandise-gallery",
+  "version": "1.0.0",
+  "description": "Web galeri merchandise band Indonesia",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

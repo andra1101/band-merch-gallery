@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galeri Merchandise Band Indonesia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">
+                <h1>🎵 Band Merch Gallery</h1>
+                <p>Koleksi Merchandise Band Indonesia Terlengkap</p>
+            </div>
+            <nav class="search-nav">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Cari merchandise..."
+                    class="search-box"
+                >
+            </nav>
+            <button id="cartToggle" class="cart-toggle">
+                🛒 <span id="cartCount" class="cart-count">0</span>
+            </button>
+            <a href="/admin.html" class="admin-link">⚙️ Admin</a>
+        </div>
+    </header>
+
+    <!-- Shopping Cart Sidebar -->
+    <aside id="cartSidebar" class="cart-sidebar">
+        <div class="cart-header">
+            <h3>🛒 Keranjang Belanja</h3>
+            <button class="cart-close">&times;</button>
+        </div>
+        <div id="cartItems" class="cart-items">
+            <!-- Items akan dimuat di sini -->
+        </div>
+        <div class="cart-empty" id="cartEmpty" style="display: none;">
+            <p>Keranjang Anda kosong</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-summary">
+                <p>Total: <span id="cartTotal">Rp 0</span></p>
+            </div>
+            <button id="checkoutBtn" class="btn-checkout" disabled>Checkout</button>
+        </div>
+    </aside>
+
+    <main class="container">
+        <aside class="filters">
+            <h3>Filter Kategori</h3>
+            <div class="category-filters">
+                <label class="filter-item">
+                    <input type="radio" name="category" value="all" checked>
+                    <span>Semua Produk</span>
+                </label>
+                <div id="categoryList"></div>
+            </div>
+        </aside>
+
+        <section class="gallery">
+            <div class="gallery-header">
+                <h2>Merchandise Populer</h2>
+                <div class="sort-options">
+                    <select id="sortSelect">
+                        <option value="name">Urutkan: Nama A-Z</option>
+                        <option value="price-low">Harga Terendah</option>
+                        <option value="price-high">Harga Tertinggi</option>
+                        <option value="newest">Terbaru</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="merchandise-grid" id="merchandiseGrid">
+                <!-- Cards akan dimuat di sini -->
+            </div>
+
+            <div id="noResults" class="no-results" style="display: none;">
+                <p>Tidak ada merchandise yang cocok dengan pencarian Anda</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal Detail -->
+    <div id="detailModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="modal-body">
+                <img id="modalImage" src="" alt="" style="width: 100%; border-radius: 8px;">
+                <div class="modal-info">
+                    <h2 id="modalName"></h2>
+                    <p id="modalBand" class="modal-band"></p>
+                    <p id="modalCategory" class="modal-category"></p>
+                    <p id="modalDescription"></p>
+                    <div class="quantity-selector">
+                        <label>Jumlah:</label>
+                        <button id="qtyMinus" class="qty-btn">−</button>
+                        <input id="qtyInput" type="number" value="1" min="1" class="qty-input">
+                        <button id="qtyPlus" class="qty-btn">+</button>
+                    </div>
+                    <div class="modal-footer">
+                        <span id="modalPrice" class="modal-price"></span>
+                        <button class="btn-add-cart">🛒 Tambah ke Keranjang</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkoutModal" class="modal">
+        <div class="modal-content checkout-modal">
+            <div class="checkout-header">
+                <h2>🛍️ Proses Checkout</h2>
+                <span class="close" onclick="closeCheckout()">&times;</span>
+            </div>
+
+            <div class="checkout-content">
+                <!-- Step 1: Ringkasan Pesanan -->
+                <div class="checkout-section">
+                    <div class="checkout-step-badge">1️⃣ RINGKASAN PESANAN</div>
+                    <div class="checkout-items-box">
+                        <div id="checkoutItemsList"></div>
+                    </div>
+                    <div class="checkout-total-box">
+                        <div class="checkout-total-label">Total Pesanan:</div>
+                        <div class="checkout-total-amount"><span id="checkoutTotal">Rp 0</span></div>
+                    </div>
+                </div>
+
+                <!-- Step 2: Data Pelanggan & Pembayaran -->
+                <form id="checkoutForm" class="checkout-form">
+                    <!-- Customer Data -->
+                    <div class="checkout-section">
+                        <div class="checkout-step-badge">2️⃣ DATA PELANGGAN</div>
+                        <div class="form-group">
+                            <label for="customerName">📝 Nama Lengkap</label>
+                            <input type="text" id="customerName" placeholder="Masukkan nama Anda" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerEmail">📧 Email</label>
+                            <input type="email" id="customerEmail" placeholder="contoh@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerPhone">📱 No. Handphone</label>
+                            <input type="tel" id="customerPhone" placeholder="081234567890" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="customerAddress">📍 Alamat Pengiriman</label>
+                            <textarea id="customerAddress" placeholder="Jalan, No. Rumah, Kecamatan, Kota, Provinsi" required rows="3"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Payment Method -->
+                    <div class="checkout-section">
+                        <div class="checkout-step-badge">3️⃣ METODE PEMBAYARAN</div>
+                        <div class="payment-methods">
+                            <div class="payment-option">
+                                <input type="radio" id="payment_transfer" name="paymentMethod" value="transfer" required>
+                                <label for="payment_transfer" class="payment-label">
+                                    <span class="payment-icon">🏦</span>
+                                    <span class="payment-name">Transfer Bank</span>
+                                </label>
+                            </div>
+
+                            <div class="payment-option">
+                                <input type="radio" id="payment_gopay" name="paymentMethod" value="gopay">
+                                <label for="payment_gopay" class="payment-label">
+                                    <span class="payment-icon">💳</span>
+                                    <span class="payment-name">GoPay</span>
+                                </label>
+                            </div>
+
+                            <div class="payment-option">
+                                <input type="radio" id="payment_ovo" name="paymentMethod" value="ovo">
+                                <label for="payment_ovo" class="payment-label">
+                                    <span class="payment-icon">💳</span>
+                                    <span class="payment-name">OVO</span>
+                                </label>
+                            </div>
+
+                            <div class="payment-option">
+                                <input type="radio" id="payment_dana" name="paymentMethod" value="dana">
+                                <label for="payment_dana" class="payment-label">
+                                    <span class="payment-icon">💰</span>
+                                    <span class="payment-name">DANA</span>
+                                </label>
+                            </div>
+
+                            <div class="payment-option">
+                                <input type="radio" id="payment_cod" name="paymentMethod" value="cod">
+                                <label for="payment_cod" class="payment-label">
+                                    <span class="payment-icon">🚚</span>
+                                    <span class="payment-name">COD (Bayar di Tempat)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Konfirmasi -->
+                    <div class="checkout-section checkout-confirm">
+                        <div class="confirm-info">
+                            <p>✅ Dengan mengklik tombol di bawah, Anda menyetujui pemesanan ini</p>
+                            <p>📦 Anda akan menerima nomor resi pengiriman setelah konfirmasi</p>
+                        </div>
+                        <button type="submit" class="btn-order">✓ Konfirmasi Pesanan</button>
+                        <button type="button" class="btn-cancel" onclick="closeCheckout()">Batal</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content success-modal">
+            <div class="success-content">
+                <div class="success-icon">✅</div>
+                <h2>🎉 Pesanan Berhasil!</h2>
+                <p class="success-subtitle">Terima kasih telah berbelanja di Band Merch Gallery</p>
+
+                <div class="success-order-info">
+                    <div class="info-card">
+                        <div class="info-label">📋 Nomor Pesanan</div>
+                        <div class="info-value" id="successOrderId"></div>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="info-label">📦 Resi Pengiriman</div>
+                        <div class="info-value" id="successTrackingNumber"></div>
+                    </div>
+                </div>
+
+                <div class="success-order-info">
+                    <div class="info-card" style="grid-column: 1 / -1;">
+                        <div class="info-label">💳 Total Pembayaran</div>
+                        <div class="info-value-amount" id="successTotal"></div>
+                    </div>
+                </div>
+
+                <div class="success-next-steps">
+                    <h3>📦 Langkah Selanjutnya:</h3>
+                    <ol>
+                        <li>Cek email Anda untuk detail pesanan</li>
+                        <li>Lakukan pembayaran sesuai metode yang dipilih</li>
+                        <li>Anda akan menerima resi pengiriman dalam 24 jam</li>
+                        <li>Cek admin panel untuk melihat status pesanan</li>
+                    </ol>
+                </div>
+
+                <button onclick="closeSuccess()" class="btn-close-success">✓ Kembali ke Galeri</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Galeri Merchandise Band Indonesia. Semua hak dilindungi.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

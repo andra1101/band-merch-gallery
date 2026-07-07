@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Galeri Merchandise Band Indonesia</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 300px;
+            height: 300px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(30px); }
+        }
+
+        header > div {
+            position: relative;
+            z-index: 1;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.95;
+            animation: slideInLeft 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .back-btn {
+            background: rgba(255,255,255,0.25);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: 2px solid rgba(255,255,255,0.5);
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+            backdrop-filter: blur(10px);
+        }
+
+        .back-btn:hover {
+            background: rgba(255,255,255,0.4);
+            border-color: rgba(255,255,255,0.8);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn:active {
+            transform: translateY(0px);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            background: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .tab-btn {
+            padding: 0.8rem 1.5rem;
+            background: #f5f5f5;
+            border: 2px solid transparent;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn:hover {
+            background: #e8e8ff;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .tab-btn.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-color: #667eea;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 5px rgba(102,126,234,0.3);
+        }
+
+        button {
+            padding: 0.8rem 2rem;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background 0.3s ease;
+        }
+
+        button:hover {
+            background: #764ba2;
+        }
+
+        .btn-danger {
+            background: #ff4757;
+        }
+
+        .btn-danger:hover {
+            background: #ff3838;
+        }
+
+        .btn-success {
+            background: #28a745;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        .table th {
+            background: #f9f9f9;
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 2px solid #ddd;
+            font-weight: 600;
+        }
+
+        .table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .table tr:hover {
+            background: #f9f9f9;
+        }
+
+        .action-btns {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .action-btns button {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9ff 100%);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            border-left: 5px solid #667eea;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+            border-left-color: #764ba2;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 200px;
+            height: 200px;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 50%;
+        }
+
+        .stat-card h3 {
+            color: #999;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+            position: relative;
+            z-index: 1;
+            font-weight: 600;
+        }
+
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #667eea;
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .alert {
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert.show {
+            display: block;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .image-preview {
+            margin-top: 1rem;
+            max-width: 200px;
+            border-radius: 5px;
+        }
+
+        .no-data {
+            text-align: center;
+            padding: 2rem;
+            color: #999;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .action-btns {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div>
+                <h1>🎵 Band Merch Admin</h1>
+                <p>🏪 Kelola Toko Merchandise Anda dengan Mudah</p>
+            </div>
+            <a href="/" class="back-btn">🏠 Kembali ke Galeri</a>
+        </header>
+
+        <div class="alert alert-success" id="successAlert"></div>
+        <div class="alert alert-error" id="errorAlert"></div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="switchTab('dashboard')">📊 Dashboard</button>
+            <button class="tab-btn" onclick="switchTab('products')">📦 Produk</button>
+            <button class="tab-btn" onclick="switchTab('categories')">🏷️ Kategori</button>
+            <button class="tab-btn" onclick="switchTab('orders')">📋 Riwayat Pesanan</button>
+        </div>
+
+        <!-- Dashboard Tab -->
+        <div id="dashboard" class="tab-content active">
+            <h2>📊 Dashboard Penjualan</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Total Pesanan</h3>
+                    <div class="value" id="totalOrders">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Penjualan</h3>
+                    <div class="value" id="totalRevenue">Rp 0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Produk</h3>
+                    <div class="value" id="totalProducts">0</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Kategori</h3>
+                    <div class="value" id="totalCategories">0</div>
+                </div>
+            </div>
+
+            <h3>Pesanan Terbaru</h3>
+            <table class="table" id="recentOrdersTable">
+                <thead>
+                    <tr>
+                        <th>No. Pesanan</th>
+                        <th>Resi</th>
+                        <th>Pelanggan</th>
+                        <th>Total</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="recentOrdersBody">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Products Tab -->
+        <div id="products" class="tab-content">
+            <h2>📦 Kelola Produk</h2>
+
+            <h3>Tambahkan Produk Baru</h3>
+            <form id="productForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Nama Produk *</label>
+                        <input type="text" id="productName" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nama Band *</label>
+                        <input type="text" id="productBand" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Harga (Rp) *</label>
+                        <input type="number" id="productPrice" min="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Kategori *</label>
+                        <select id="productCategory" required>
+                            <option value="">-- Pilih Kategori --</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Stok</label>
+                        <input type="number" id="productStock" min="0" value="50">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Deskripsi</label>
+                    <textarea id="productDescription" rows="3"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Gambar Produk</label>
+                    <input type="file" id="productImage" accept="image/*">
+                    <small style="color: #999;">Format: JPG, PNG, WebP (Max 2MB)</small>
+                    <img id="imagePreview" class="image-preview" style="display:none; margin-top: 1rem;">
+                    <div id="imageStatus" style="margin-top: 0.5rem; color: #999; font-size: 0.9rem;"></div>
+                </div>
+
+                <div style="display: flex; gap: 1rem;">
+                    <button type="submit" class="btn-success" id="submitBtn">✅ Tambahkan Produk</button>
+                    <button type="button" class="btn-danger" id="cancelBtn" style="display: none;" onclick="cancelEdit()">❌ Batal Edit</button>
+                </div>
+            </form>
+
+            <h3 style="margin-top: 2rem;">Daftar Produk</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>Band</th>
+                        <th>Harga</th>
+                        <th>Kategori</th>
+                        <th>Stok</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="productsBody">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Categories Tab -->
+        <div id="categories" class="tab-content">
+            <h2>🏷️ Kelola Kategori</h2>
+
+            <div class="form-group" style="max-width: 500px;">
+                <label>Tambahkan Kategori Baru</label>
+                <div style="display: flex; gap: 1rem;">
+                    <input type="text" id="newCategoryInput" placeholder="Nama kategori">
+                    <button onclick="addCategory()" class="btn-success">Tambah</button>
+                </div>
+            </div>
+
+            <h3 style="margin-top: 2rem;">Daftar Kategori</h3>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Nama Kategori</th>
+                        <th>Jumlah Produk</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="categoriesBody">
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Orders Tab -->
+        <div id="orders" class="tab-content">
+            <h2>📋 Riwayat Pesanan</h2>
+
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>No. Pesanan</th>
+                        <th>Resi Pengiriman</th>
+                        <th>Pelanggan</th>
+                        <th>Total</th>
+                        <th>Metode Pembayaran</th>
+                        <th>Status Pembayaran</th>
+                        <th>Status Pengiriman</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="ordersBody">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div id="orderModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000; padding: 2rem;">
+        <div style="background: white; max-width: 600px; margin: auto; padding: 2rem; border-radius: 10px; max-height: 90vh; overflow-y: auto;">
+            <span style="float: right; font-size: 2rem; cursor: pointer;" onclick="closeOrderModal()">&times;</span>
+            <h2>Detail Pesanan</h2>
+            <div id="orderDetails"></div>
+            <div style="margin-top: 2rem;">
+                <label>Update Status Pengiriman:</label>
+                <select id="shippingStatusSelect" style="margin-top: 0.5rem;">
+                    <option value="Menunggu Konfirmasi Pembayaran">Menunggu Konfirmasi Pembayaran</option>
+                    <option value="Pembayaran Dikonfirmasi">Pembayaran Dikonfirmasi</option>
+                    <option value="Sedang Dikemas">Sedang Dikemas</option>
+                    <option value="Sudah Dikirim">Sudah Dikirim</option>
+                    <option value="Dalam Perjalanan">Dalam Perjalanan</option>
+                    <option value="Sampai Tujuan">Sampai Tujuan</option>
+                    <option value="Selesai">Selesai</option>
+                </select>
+                <button onclick="updateOrderStatus()" class="btn-success" style="margin-top: 1rem;">Update Status</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentOrderId = null;
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tab).classList.add('active');
+            event.target.classList.add('active');
+
+            if (tab === 'dashboard') loadDashboard();
+            if (tab === 'products') loadProducts();
+            if (tab === 'categories') loadCategories();
+            if (tab === 'orders') loadOrders();
+        }
+
+        function showAlert(message, type = 'success') {
+            const alert = document.getElementById(type === 'success' ? 'successAlert' : 'errorAlert');
+            alert.textContent = message;
+            alert.classList.add('show');
+            setTimeout(() => alert.classList.remove('show'), 3000);
+        }
+
+        // Dashboard
+        async function loadDashboard() {
+            try {
+                const response = await fetch('/api/stats');
+                const stats = await response.json();
+
+                document.getElementById('totalOrders').textContent = stats.totalOrders;
+                document.getElementById('totalRevenue').textContent = `Rp ${stats.totalRevenue.toLocaleString('id-ID')}`;
+                document.getElementById('totalProducts').textContent = stats.totalProducts;
+                document.getElementById('totalCategories').textContent = stats.totalCategories;
+
+                // Recent orders
+                const recent = stats.orders.slice(-5).reverse();
+                const tbody = document.getElementById('recentOrdersBody');
+                tbody.innerHTML = recent.map(order => `
+                    <tr>
+                        <td>${order.id}</td>
+                        <td><strong>${order.trackingNumber}</strong></td>
+                        <td>${order.customer.name}</td>
+                        <td>Rp ${order.totalAmount.toLocaleString('id-ID')}</td>
+                        <td><span style="background: ${order.status === 'pending' ? '#ffc107' : '#28a745'}; color: white; padding: 0.3rem 0.8rem; border-radius: 3px;">${order.status}</span></td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading dashboard:', error);
+            }
+        }
+
+        // Products
+        async function loadProducts() {
+            try {
+                const response = await fetch('/api/merchandise');
+                const products = await response.json();
+
+                const tbody = document.getElementById('productsBody');
+                tbody.innerHTML = products.map(product => `
+                    <tr>
+                        <td>${product.name}</td>
+                        <td>${product.band}</td>
+                        <td>Rp ${product.priceNumeric.toLocaleString('id-ID')}</td>
+                        <td>${product.category}</td>
+                        <td>${product.stock}</td>
+                        <td>
+                            <div class="action-btns">
+                                <button onclick="editProduct(${product.id})" class="btn-success">Edit</button>
+                                <button onclick="deleteProduct(${product.id})" class="btn-danger">Hapus</button>
+                            </div>
+                        </td>
+                    </tr>
+                `).join('');
+
+                // Load categories for form
+                const categoriesResponse = await fetch('/api/categories-all');
+                const categories = await categoriesResponse.json();
+                const select = document.getElementById('productCategory');
+                select.innerHTML = '<option value="">-- Pilih Kategori --</option>' +
+                    categories.map(cat => `<option value="${cat}">${cat}</option>`).join('');
+            } catch (error) {
+                console.error('Error loading products:', error);
+            }
+        }
+
+        document.getElementById('productForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            const imageFile = document.getElementById('productImage');
+            let imageData = imageFile.dataset.base64;
+
+            // Jika edit mode dan tidak upload gambar baru, gunakan gambar lama
+            if (editingProductId && !imageData) {
+                const imagePreview = document.getElementById('imagePreview');
+                if (imagePreview.style.display !== 'none' && imagePreview.src) {
+                    imageData = imagePreview.src;
+                }
+            }
+
+            if (!imageData) {
+                showAlert('❌ Harap upload gambar terlebih dahulu', 'error');
+                return;
+            }
+
+            const data = {
+                name: document.getElementById('productName').value,
+                band: document.getElementById('productBand').value,
+                priceNumeric: parseInt(document.getElementById('productPrice').value),
+                category: document.getElementById('productCategory').value,
+                stock: parseInt(document.getElementById('productStock').value),
+                description: document.getElementById('productDescription').value,
+                image: imageData
+            };
+
+            try {
+                const url = editingProductId ? `/api/merchandise/${editingProductId}` : '/api/merchandise';
+                const method = editingProductId ? 'PUT' : 'POST';
+
+                const response = await fetch(url, {
+                    method: method,
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+
+                if (response.ok) {
+                    const message = editingProductId ? '✅ Produk berhasil diupdate!' : '✅ Produk berhasil ditambahkan!';
+                    showAlert(message);
+                    document.getElementById('productForm').reset();
+                    document.getElementById('imagePreview').style.display = 'none';
+                    document.getElementById('imageStatus').textContent = '';
+                    editingProductId = null;
+                    loadProducts();
+                } else {
+                    const error = await response.json();
+                    showAlert('❌ Error: ' + error.error, 'error');
+                }
+            } catch (error) {
+                showAlert('❌ Error: ' + error.message, 'error');
+            }
+        });
+
+        let editingProductId = null;
+
+        async function editProduct(id) {
+            try {
+                const response = await fetch(`/api/merchandise/${id}`);
+                const product = await response.json();
+
+                editingProductId = id;
+
+                // Fill form with product data
+                document.getElementById('productName').value = product.name;
+                document.getElementById('productBand').value = product.band;
+                document.getElementById('productPrice').value = product.priceNumeric;
+                document.getElementById('productCategory').value = product.category;
+                document.getElementById('productStock').value = product.stock;
+                document.getElementById('productDescription').value = product.description;
+
+                // Show preview jika gambar ada
+                if (product.image) {
+                    document.getElementById('imagePreview').src = product.image;
+                    document.getElementById('imagePreview').style.display = 'block';
+                }
+
+                // Update button text dan tampilkan cancel button
+                document.getElementById('submitBtn').textContent = '✏️ Update Produk';
+                document.getElementById('cancelBtn').style.display = 'block';
+
+                // Scroll ke form
+                document.getElementById('productForm').scrollIntoView({ behavior: 'smooth' });
+                showAlert(`📝 Mode Edit: ${product.name}`, 'success');
+
+            } catch (error) {
+                showAlert('❌ Error: ' + error.message, 'error');
+            }
+        }
+
+        function cancelEdit() {
+            editingProductId = null;
+            document.getElementById('productForm').reset();
+            document.getElementById('imagePreview').style.display = 'none';
+            document.getElementById('imageStatus').textContent = '';
+            document.getElementById('productImage').dataset.base64 = '';
+            document.getElementById('submitBtn').textContent = '✅ Tambahkan Produk';
+            document.getElementById('cancelBtn').style.display = 'none';
+            showAlert('✅ Mode edit dibatalkan');
+        }
+
+        async function deleteProduct(id) {
+            if (confirm('Yakin ingin menghapus produk ini?')) {
+                try {
+                    const response = await fetch(`/api/merchandise/${id}`, { method: 'DELETE' });
+                    if (response.ok) {
+                        showAlert('✅ Produk berhasil dihapus!');
+                        loadProducts();
+                    }
+                } catch (error) {
+                    showAlert('❌ Error: ' + error.message, 'error');
+                }
+            }
+        }
+
+        // Categories
+        async function loadCategories() {
+            try {
+                const response = await fetch('/api/categories-all');
+                const categories = await response.json();
+                const productsResponse = await fetch('/api/merchandise');
+                const products = await productsResponse.json();
+
+                const tbody = document.getElementById('categoriesBody');
+                tbody.innerHTML = categories.map(category => {
+                    const count = products.filter(p => p.category === category).length;
+                    return `
+                    <tr>
+                        <td>${category}</td>
+                        <td>${count} produk</td>
+                        <td>
+                            <button onclick="deleteCategory('${category}')" class="btn-danger">Hapus</button>
+                        </td>
+                    </tr>
+                `;
+                }).join('');
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        async function addCategory() {
+            const name = document.getElementById('newCategoryInput').value.trim();
+            if (!name) {
+                showAlert('❌ Nama kategori tidak boleh kosong', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/categories', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name })
+                });
+
+                if (response.ok) {
+                    showAlert('✅ Kategori berhasil ditambahkan!');
+                    document.getElementById('newCategoryInput').value = '';
+                    loadCategories();
+                    loadProducts();
+                } else {
+                    const error = await response.json();
+                    showAlert('❌ ' + error.error, 'error');
+                }
+            } catch (error) {
+                showAlert('❌ Error: ' + error.message, 'error');
+            }
+        }
+
+        async function deleteCategory(name) {
+            if (confirm(`Yakin ingin menghapus kategori "${name}"?`)) {
+                try {
+                    const response = await fetch(`/api/categories/${encodeURIComponent(name)}`, { method: 'DELETE' });
+                    if (response.ok) {
+                        showAlert('✅ Kategori berhasil dihapus!');
+                        loadCategories();
+                        loadProducts();
+                    }
+                } catch (error) {
+                    showAlert('❌ Error: ' + error.message, 'error');
+                }
+            }
+        }
+
+        // Orders
+        async function loadOrders() {
+            try {
+                const response = await fetch('/api/orders');
+                const orders = await response.json();
+
+                const tbody = document.getElementById('ordersBody');
+                tbody.innerHTML = orders.map(order => `
+                    <tr>
+                        <td><strong>${order.id}</strong></td>
+                        <td><strong>${order.trackingNumber}</strong></td>
+                        <td>${order.customer.name}</td>
+                        <td>Rp ${order.totalAmount.toLocaleString('id-ID')}</td>
+                        <td>${order.paymentMethod}</td>
+                        <td><span style="background: #ffc107; color: white; padding: 0.3rem 0.8rem; border-radius: 3px;">${order.status}</span></td>
+                        <td>${order.shippingStatus}</td>
+                        <td>
+                            <button onclick="openOrderModal('${order.id}')" class="btn-success">Detail</button>
+                        </td>
+                    </tr>
+                `).join('');
+            } catch (error) {
+                console.error('Error loading orders:', error);
+            }
+        }
+
+        async function openOrderModal(orderId) {
+            currentOrderId = orderId;
+            try {
+                const response = await fetch(`/api/orders/${orderId}`);
+                const order = await response.json();
+
+                const itemsHtml = order.items.map(item => `
+                    <tr>
+                        <td>${item.name}</td>
+                        <td>${item.quantity}x</td>
+                        <td>Rp ${(item.priceNumeric * item.quantity).toLocaleString('id-ID')}</td>
+                    </tr>
+                `).join('');
+
+                document.getElementById('orderDetails').innerHTML = `
+                    <div style="margin-top: 1rem;">
+                        <p><strong>Nomor Pesanan:</strong> ${order.id}</p>
+                        <p><strong>Resi Pengiriman:</strong> ${order.trackingNumber}</p>
+                        <p><strong>Tanggal:</strong> ${new Date(order.timestamp).toLocaleDateString('id-ID')}</p>
+                        <hr>
+                        <h4>Data Pelanggan</h4>
+                        <p><strong>Nama:</strong> ${order.customer.name}</p>
+                        <p><strong>Email:</strong> ${order.customer.email}</p>
+                        <p><strong>Telepon:</strong> ${order.customer.phone}</p>
+                        <p><strong>Alamat:</strong> ${order.customer.address}</p>
+                        <hr>
+                        <h4>Item Pembelian</h4>
+                        <table class="table">
+                            <tr><th>Produk</th><th>Qty</th><th>Total</th></tr>
+                            ${itemsHtml}
+                        </table>
+                        <h4>Total Pembayaran: Rp ${order.totalAmount.toLocaleString('id-ID')}</h4>
+                        <hr>
+                        <p><strong>Metode Pembayaran:</strong> ${order.paymentMethod}</p>
+                        <p><strong>Status Pembayaran:</strong> ${order.status}</p>
+                    </div>
+                `;
+
+                document.getElementById('shippingStatusSelect').value = order.shippingStatus;
+                document.getElementById('orderModal').style.display = 'block';
+            } catch (error) {
+                showAlert('❌ Error: ' + error.message, 'error');
+            }
+        }
+
+        function closeOrderModal() {
+            document.getElementById('orderModal').style.display = 'none';
+        }
+
+        async function updateOrderStatus() {
+            const shippingStatus = document.getElementById('shippingStatusSelect').value;
+
+            try {
+                const response = await fetch(`/api/orders/${currentOrderId}/status`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ shippingStatus })
+                });
+
+                if (response.ok) {
+                    showAlert('✅ Status berhasil diupdate!');
+                    closeOrderModal();
+                    loadOrders();
+                }
+            } catch (error) {
+                showAlert('❌ Error: ' + error.message, 'error');
+            }
+        }
+
+        // Image file upload and preview
+        document.getElementById('productImage').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Validate file size (2MB)
+                if (file.size > 2 * 1024 * 1024) {
+                    showAlert('❌ Ukuran file terlalu besar (Max 2MB)', 'error');
+                    this.value = '';
+                    return;
+                }
+
+                // Validate file type
+                if (!['image/jpeg', 'image/png', 'image/webp'].includes(file.type)) {
+                    showAlert('❌ Format file harus JPG, PNG, atau WebP', 'error');
+                    this.value = '';
+                    return;
+                }
+
+                // Read and preview file
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const base64 = e.target.result;
+                    document.getElementById('imagePreview').src = base64;
+                    document.getElementById('imagePreview').style.display = 'block';
+                    document.getElementById('imageStatus').textContent = `✅ File dipilih: ${file.name} (${(file.size / 1024).toFixed(2)} KB)`;
+
+                    // Store base64 for submit
+                    document.getElementById('productImage').dataset.base64 = base64;
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Initial load
+        loadDashboard();
+    </script>
+</body>
+</html>
